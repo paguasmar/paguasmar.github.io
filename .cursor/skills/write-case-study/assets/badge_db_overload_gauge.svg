@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="72" viewBox="0 0 118 72">
+  <!-- Reusable Overloaded Database Badge (speedometer gauge with ticks, redline squares, thick tapered needle, hollow pivot + rounded warning triangle) -->
+  <!-- Transparent outside, opaque #FFFFFF inside closed shapes so it perches cleanly on DB top-right corner -->
+  <!-- Recommended scale on a 184px-wide DB cylinder: transform="translate(X, Y) scale(0.52)" -->
+  <g id="db-overload-gauge">
+    <!-- Outer gauge dial (white opaque fill, rounded semi-circle down to flat horizontal base) -->
+    <path d="M 7.1,53 A 39,39 0 1,1 82.9,53 Z"
+          fill="#FFFFFF" stroke="#B91C1C" stroke-width="3.8" stroke-linejoin="round"/>
+
+    <!-- 5 radial gauge tick marks (left through upper-right, stopping before the redline squares) -->
+    <line x1="6.4"  y1="38.6" x2="12.8" y2="39.5" stroke="#B91C1C" stroke-width="3.3" stroke-linecap="round"/>
+    <line x1="13.5" y1="21.1" x2="18.7" y2="24.9" stroke="#B91C1C" stroke-width="3.3" stroke-linecap="round"/>
+    <line x1="27.3" y1="9.3"  x2="30.3" y2="15.0" stroke="#B91C1C" stroke-width="3.3" stroke-linecap="round"/>
+    <line x1="45.0" y1="5.0"  x2="45.0" y2="11.5" stroke="#B91C1C" stroke-width="3.3" stroke-linecap="round"/>
+    <line x1="62.7" y1="9.3"  x2="59.8" y2="15.0" stroke="#B91C1C" stroke-width="3.3" stroke-linecap="round"/>
+
+    <!-- Right-side segmented redline "squares" band (2 curved cells along high-load rim) -->
+    <path d="M 74.9,18.9 L 68.4,24.4 A 30.5,30.5 0 0,1 75.4,46.1 L 83.9,46.7"
+          fill="none" stroke="#B91C1C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="74.0" y1="34.6" x2="82.1" y2="32.0" stroke="#B91C1C" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Thick tapered needle pointing toward upper-right with clear separation from ticks and redline band -->
+    <polygon points="45.6,37.0 63.4,23.8 50.2,41.6"
+             fill="#B91C1C" stroke="#B91C1C" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Hollow circular pivot hub (crisp gap above baseline) -->
+    <circle cx="45" cy="42.2" r="5.3" fill="#FFFFFF" stroke="#B91C1C" stroke-width="3.5"/>
+
+    <!-- Rounded warning triangle perched over bottom-right corner -->
+    <path d="M 88.2,29.5 Q 92,23.0 95.8,29.5 L 111.5,57.0 Q 115.2,63.5 107.7,63.5 L 76.3,63.5 Q 68.8,63.5 72.5,57.0 Z"
+          fill="#FFFFFF" stroke="#B91C1C" stroke-width="4.0" stroke-linejoin="round"/>
+    <!-- Exclamation mark inside triangle -->
+    <line x1="92" y1="38.0" x2="92" y2="50.0" stroke="#B91C1C" stroke-width="4.6" stroke-linecap="round"/>
+    <circle cx="92" cy="56.8" r="2.6" fill="#B91C1C"/>
+  </g>
+</svg>

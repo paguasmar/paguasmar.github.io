@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="38" viewBox="0 0 46 38">
+  <!-- Reusable Slow / Timed-Out Service Badge (clock + warning triangle) -->
+  <!-- Transparent outside, opaque #FFFFFF inside closed shapes so it perches cleanly on card top-right corner -->
+  <g id="service-timeout-clock">
+    <!-- Clock face -->
+    <circle cx="17" cy="18" r="13.5"
+            fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0"/>
+    <!-- Subtle cardinal ticks -->
+    <line x1="17" y1="6.8"  x2="17" y2="8.8"  stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="17" y1="27.2" x2="17" y2="29.2" stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="5.8" y1="18"  x2="7.8" y2="18"  stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Clock hands -->
+    <line x1="17" y1="11" x2="17" y2="18" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="17" y1="18" x2="22.5" y2="18" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="17" cy="18" r="1.4" fill="#B91C1C"/>
+    <!-- Warning triangle -->
+    <polygon points="31,13 42.5,33.5 19.5,33.5"
+             fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.0" stroke-linejoin="round"/>
+    <line x1="31" y1="20.2" x2="31" y2="26.8" stroke="#B91C1C" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="31" cy="30.2" r="1.35" fill="#B91C1C"/>
+  </g>
+</svg>
