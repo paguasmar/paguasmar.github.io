@@ -206,3 +206,21 @@ Before finalizing any file or diagram, replace employer-specific identifiers wit
 | Coworker names | "platform engineers", "another tech lead", "the owning pillar lead" |
 
 Run `Grep` across all new/edited files in `case-studies/` and `case-studies.md` for employer names, codenames, incident prefixes (`INC-`), PR `#` references, and coworker names before completing the task.
+
+---
+
+## 5. Standard Distributed-Systems Terminology Guardrails
+
+Staff/Principal engineers who read systems blogs daily immediately notice coined or non-standard terms. Audit every draft against this table before finalizing:
+
+| Avoid (Made-Up / Internal / Consultant-y) | Use Instead (Canonical Systems Term) |
+| :--- | :--- |
+| `async emission skew` / `async lag between streams` | `cross-stream race condition` / `race condition between the two streams` |
+| `single-write atomicity` | `atomic write` / `writing the full feature vector atomically` / `single-writer ownership` |
+| `trigger barriers` | `trigger logic` / `emission triggers` |
+| `evaluation skips` | `skipped predictions` |
+| `End-to-End Tail Attribution` / `tail lag` | `End-to-End Latency Attribution` / `tail latency` |
+| `Audited Hybrid Streaming` | `Isolated Hybrid Streaming` |
+| `Bounded Duplication` | `Controlled Duplication` |
+| `v2 exit ramp` | `consolidation path` |
+| `Multi-window webhook sequencing` | `Multi-stage webhook delivery` |
