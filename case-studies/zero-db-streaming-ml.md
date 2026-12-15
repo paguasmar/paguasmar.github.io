@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "From Shared-DB Outages to <270ms ML Streaming"
-subtitle: Rebuilding a Disabled ML Service with RocksDB Streaming
+subtitle: Rebuilding a Disabled ML Service with Isolated Streaming
 share-title: "Data Nautical | From Shared-DB Outages to <270ms ML Streaming"
 ---
 
@@ -17,7 +17,7 @@ Tags:
 **Problem**: An ML service powering onboarding prompts for ~40K blocked signups/month was hammering a shared Postgres replica, degrading other services, and hitting 28s p95.
 
 **Solution**:
-- Isolated PySpark + RocksDB streaming
+- Isolated streaming feature pipeline
 - End-to-end telemetry built alongside delivery
 - Fast indexed SELECTs monitored instead of a second stream
 
@@ -28,7 +28,7 @@ Tags:
 
 ---
 
-We built an ML service that prompts ~40K blocked signups/month to link missing accounts and qualify for a $300M+ ARR product. Under load, it hammered a shared Postgres replica and hit 28s p95. Here's how I rebuilt it on RocksDB streaming to reach <270ms.
+We built an ML service that prompts ~40K blocked signups/month to link missing accounts and qualify for a $300M+ ARR product. Under load, it hammered a shared Postgres replica and hit 28s p95. Here's how I rebuilt it on isolated streaming to reach <270ms.
 
 ## The Problem: A Slow Noisy Neighbor Taking Down Shared Infrastructure
 
@@ -45,7 +45,7 @@ Re-enabling it triggered another outage within **26 hours**, forcing a second sh
 
 Every design choice traded localized overhead for lower blast radius and faster delivery:
 
-- Although sharing the existing streaming feature pipeline would have cut compute costs, our model was still iterating on features (pruning 19 zero-gain ones), so it wasn't worth risking ML services on the critical path of a $300M+ ARR product. I ran an isolated PySpark + RocksDB stream instead.
+- Although sharing the existing streaming feature pipeline would have cut compute costs, our model was still iterating on features (pruning 19 zero-gain ones), so it wasn't worth risking ML services on the critical path of a $300M+ ARR product. I ran an isolated streaming pipeline instead.
 - To keep that isolation reversible instead of creating permanent duplicate infrastructure, I kept our stream's trigger logic, schemas, and optimizations aligned with the core pipeline so both could merge cleanly once features stabilized.
 - A few remaining features lived on a different event lifecycle and couldn't share the main stream's trigger, but only required simple indexed `SELECT`s. Rather than spending weeks building a second streaming pipeline, I kept those queries monitored with a clear fallback to stream them if they ever caused load, which proved unnecessary.
 - Because onboarding could tolerate eventual consistency under a `<6s` SLA, holding synchronous HTTP connections open across feature computation and inference wasn't viable. I traded request-response simplicity for async Kafka/Avro, isolating the backend from ML latency spikes.
@@ -79,7 +79,7 @@ I used those findings to help our PM reprioritize the remaining tail work out of
 | :--- | :--- | :--- | :--- |
 | **Inference p95** | ~28 s (legacy Postgres) | **<270 ms** (110ms p50) | **100×+ faster** |
 | **End-to-End p95** | Disabled (HTTP timeouts) | **2.5–3.0 s** | **Beats <6s SLA** |
-| **Spark Stream Lag p95** | 31.45 s (untuned stream) | **2.18 s** (RocksDB) | **14× faster** |
+| **Spark Stream Lag p95** | 31.45 s (untuned stream) | **2.18 s** | **14× faster** |
 | **Heavy Postgres Queries** | ~180K/day (>50% DB time) | **0** (simple indexed SELECT) | **Zero outages** |
 | **DLQ / Errors** | 23K errors / timeouts | **0 DLQ** | Legacy HTTP retired |
 

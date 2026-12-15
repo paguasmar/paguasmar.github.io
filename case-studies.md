@@ -20,7 +20,7 @@ share-title: Data Nautical | Case Studies
           <span class="badge badge-primary p-2 mb-3" style="background: var(--accent-blue); color: #FFF;">Streaming ML</span>
         </div>
         <h4 class="card-title font-weight-bold text-white mb-3">Resurrecting a Disabled ML Service to &lt;270ms Streaming</h4>
-        <p class="card-text text-muted mb-4">Eliminating noisy-neighbor Postgres outages and 28s latencies with isolated RocksDB streaming.</p>
+        <p class="card-text text-muted mb-4">Eliminating noisy-neighbor Postgres outages and 28s latencies with isolated streaming.</p>
         <div class="d-flex align-items-center mt-auto pt-4 border-top" style="border-color: rgba(255,255,255,0.1) !important;">
           <a href="/case-studies/zero-db-streaming-ml" class="btn btn-outline-primary rounded-pill font-weight-bold text-uppercase mr-3">Read Study</a>
           <small class="text-muted ml-auto"><i class="fas fa-clock mr-1"></i> 6 weeks</small>
