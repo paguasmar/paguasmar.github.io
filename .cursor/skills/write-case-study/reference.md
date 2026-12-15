@@ -84,9 +84,9 @@ Tags:
 ### 1. [Architectural Trade-Off / Blast Radius Decision]
 ### 2. [Silent Production Failure Caught by Telemetry / Canaries]
 ### 3. [Cross-Team / Platform Hardening or Low-Level Runtime Bug]
-### 4. [Blameless Attribution or Operational Judgment Under Live Load]
+### 4. [Cross-Functional Prioritization, Delegation, or Operational Judgment Under Live Load]
 
-![Optional Data / Attribution Chart](/imgs/case-studies/<slug>/chart.png)
+*[Optional second visual ONLY if it reinforces Staff-level architecture or scale/trade-off signal — never burn a full-width chart on a narrow debug query whose numbers belong in one sentence + an Appendix table.]*
 
 ## The Results: [Before -> After Summary]
 
@@ -225,3 +225,4 @@ Staff/Principal engineers who read systems blogs daily immediately notice coined
 | `v2 exit ramp` | `consolidation path` |
 | `Multi-window webhook sequencing` | `Multi-stage webhook delivery` |
 | `backend watchdog` | `backend timeout job` |
+| `cross-system boundaries` | `system boundaries` / `changes across system boundaries` / `cross-service contracts` |
