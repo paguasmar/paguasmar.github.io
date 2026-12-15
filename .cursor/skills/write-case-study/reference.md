@@ -224,3 +224,4 @@ Staff/Principal engineers who read systems blogs daily immediately notice coined
 | `Bounded Duplication` | `Controlled Duplication` |
 | `v2 exit ramp` | `consolidation path` |
 | `Multi-window webhook sequencing` | `Multi-stage webhook delivery` |
+| `backend watchdog` | `backend timeout job` |

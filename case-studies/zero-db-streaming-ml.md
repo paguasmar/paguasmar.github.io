@@ -62,7 +62,7 @@ Our model relied on a few shared features already computed by the core streaming
 
 Live telemetry caught two silent regressions that passed CI:
 
-- New signups with no activity were getting stuck. Removing our non-empty filter in Spark passed every test, yet collapsed completion from **95% → 51%** because stream events didn't distinguish new signups from existing users and overwrote existing users' feature vectors in Redis with zeros. We reverted in hours and handled empty signups in a 15-minute backend watchdog.
+- New signups with zero records were getting stuck. I gave an AI agent more autonomy to fix it, and its change (making the stream emit even for users with zero records) passed every unit test. In production, live inference success dropped nearly in half. Because stream events didn't distinguish new signups from existing users, the change corrupted existing users' cached features and broke trigger-logic parity with the core pipeline. We reverted and handled zero-record signups in the backend with a timeout job, reinforcing why agents can fix local bugs but shouldn't own cross-system boundaries.
 - A pinned base image kept CI green and deployments healthy while silently serving stale shared library code across three production streams, caught only by auditing live runtime logs.
 
 ### 3. Cross-Team & Platform Hardening
