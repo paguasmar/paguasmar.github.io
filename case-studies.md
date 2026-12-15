@@ -13,6 +13,25 @@ share-title: Data Nautical | Case Studies
   <div class="col-md-6 mb-4">
     <div class="card glass-card h-100 p-4 border-0 shadow-lg position-relative overflow-hidden">
       <div class="position-absolute" style="top: -20px; right: -20px; opacity: 0.05;">
+        <i class="fas fa-bolt fa-10x text-white"></i>
+      </div>
+      <div class="card-body position-relative z-index-1 d-flex flex-column">
+        <div>
+          <span class="badge badge-primary p-2 mb-3" style="background: var(--accent-blue); color: #FFF;">Streaming ML</span>
+        </div>
+        <h4 class="card-title font-weight-bold text-white mb-3">Resurrecting a Disabled ML Service to &lt;270ms Streaming</h4>
+        <p class="card-text text-muted mb-4">Eliminating noisy-neighbor Postgres outages and 28s latencies with isolated RocksDB streaming.</p>
+        <div class="d-flex align-items-center mt-auto pt-4 border-top" style="border-color: rgba(255,255,255,0.1) !important;">
+          <a href="/case-studies/zero-db-streaming-ml" class="btn btn-outline-primary rounded-pill font-weight-bold text-uppercase mr-3">Read Study</a>
+          <small class="text-muted ml-auto"><i class="fas fa-clock mr-1"></i> 6 weeks</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="card glass-card h-100 p-4 border-0 shadow-lg position-relative overflow-hidden">
+      <div class="position-absolute" style="top: -20px; right: -20px; opacity: 0.05;">
         <i class="fas fa-rocket fa-10x text-white"></i>
       </div>
       <div class="card-body position-relative z-index-1">

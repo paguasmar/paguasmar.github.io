@@ -58,49 +58,42 @@ I broke the architecture into scoped tickets and ran AI agents in parallel like 
 
 Our model relied on a few shared features already computed by the core streaming pipeline, but joining both Redis views at inference failed. A race condition between the two streams caused **100% skipped predictions**. Papering over the race with sleep-and-requeue retries on the ML service (as an AI agent suggested) was fragile, and merging early into the core pipeline meant repeated schema changes that had previously caused downtime on $300M+ ARR critical-path ML services. Instead, I ran the memory math (Appendix A) and duplicated those shared features inside our isolated stream so one job writes the full feature vector atomically.
 
-### 2. Catching Silent Production Failures Beyond Unit Tests
+### 2. Why Agent Autonomy Stops at System Boundaries
 
-Live telemetry caught two silent regressions that passed CI:
+New signups with zero records were getting stuck. I gave an AI agent more autonomy to fix it, and its change (making the stream emit even for users with zero records) passed every unit test. In production, live inference success dropped nearly in half. Because stream events didn't distinguish new signups from existing users, the change corrupted existing users' cached features and broke trigger-logic parity with the core pipeline. We reverted and handled zero-record signups in the backend with a timeout job, reinforcing why agents can fix local bugs but shouldn't own changes across system boundaries.
 
-- New signups with zero records were getting stuck. I gave an AI agent more autonomy to fix it, and its change (making the stream emit even for users with zero records) passed every unit test. In production, live inference success dropped nearly in half. Because stream events didn't distinguish new signups from existing users, the change corrupted existing users' cached features and broke trigger-logic parity with the core pipeline. We reverted and handled zero-record signups in the backend with a timeout job, reinforcing why agents can fix local bugs but shouldn't own cross-system boundaries.
-- A pinned base image kept CI green and deployments healthy while silently serving stale shared library code across three production streams, caught only by auditing live runtime logs.
+### 3. Fixing Shared Platform Bugs Beyond My Own Service
 
-### 3. Cross-Team & Platform Hardening
+- While our ML service still depended on the core streaming pipeline, our dashboard caught it stuck in a checkpoint deserialization crash loop after a schema change. Rather than staying blocked on another team, I shipped a backward-compatible zero-padding fix that recovered their stream without wiping state.
+- Fresh Spark deployments across the company routinely crashed on missing S3 checkpoint directories, forcing manual CLI workarounds during incidents. I traced the bug to our shared checkpoint manager and shipped a self-healing startup and IAM fix for every team on the shared checkpoint manager.
 
-- Our dashboard caught the core streaming pipeline stuck in a checkpoint deserialization crash loop after a schema change. I shipped a backward-compatible zero-padding fix that recovered it without wiping state.
-- Fresh Spark deployments routinely crashed on missing S3 checkpoint directories, forcing manual CLI fixes during incidents. I traced the bug to our shared checkpoint manager and shipped a self-healing startup and IAM fix across the whole platform.
+### 4. Turning End-to-End Attribution Into Roadmap Prioritization
 
-### 4. Blameless End-to-End Latency Attribution
+Tuning Spark streaming and Kafka cut stream lag **14×**, yet end-to-end p95 still breached our 6s SLA. With limited capacity left in the quarter and another time-sensitive project I was leading, I traced end-to-end latency across every service to find where effort would actually move the needle. The Async ML Service wasn't the bottleneck at all; Backend Service stalls drove almost half of all SLA breaches, nearly double the next largest cause (full breakdown in Appendix B).
 
-Tuning Spark streaming and Kafka cut stream lag **14×**, yet end-to-end p95 still breached our 6s SLA. Tracing all **275 slow users** across **4,896 signups** pinned down the real bottlenecks:
-
-![Why Tuning the ML Model Wouldn't Fix Our 6s SLA](/imgs/case-studies/zero-db-streaming-ml/e2e_tail_attribution.png)
-
-Objective attribution aligned backend and platform teams fast. Isolating the backend onto a dedicated Kafka consumer group and triggering once per user (instead of on partial intermediate batches) brought live end-to-end latency to **2.5–3.0s p95** across ~10K signups/day, while proving Spot evictions only hit p99 so we kept Spot savings.
+I used those findings to help our PM reprioritize the remaining tail work out of my queue and scoped and delegated the Backend Service fix to a backend engineer. That freed me to deliver my other project on time while end-to-end latency hit our OKR with significant margin.
 
 ## The Results: From Disabled to Sub-3s Streaming
 
-| **Metric** | **Legacy Postgres** | **Rebuilt Stream** | **Impact** |
+| **Metric** | **Before** | **After** | **Impact** |
 | :--- | :--- | :--- | :--- |
-| **Inference p95** | ~28,000 ms | **<270 ms** (110ms p50) | **100×+ faster** |
-| **Spark Stream Lag p95** | 31.45 s | **2.18 s** (RocksDB) | **14× faster** |
-| **End-to-End p95** | ~40 s | **2.5–3.0 s** | **Beats <6s SLA** |
+| **Inference p95** | ~28 s (legacy Postgres) | **<270 ms** (110ms p50) | **100×+ faster** |
+| **End-to-End p95** | Disabled (HTTP timeouts) | **2.5–3.0 s** | **Beats <6s SLA** |
+| **Spark Stream Lag p95** | 31.45 s (untuned stream) | **2.18 s** (RocksDB) | **14× faster** |
 | **Heavy Postgres Queries** | ~180K/day (>50% DB time) | **0** (simple indexed SELECT) | **Zero outages** |
-| **DLQ / Errors** | Frequent timeouts | **0 DLQ** | Legacy HTTP retired |
+| **DLQ / Errors** | 23K errors / timeouts | **0 DLQ** | Legacy HTTP retired |
 
 ### Business & Organizational Impact
 
-- Restored real-time onboarding prompts for ~10K daily signups with zero heavy Postgres load.
+- Re-enabled real-time onboarding inference across all daily signups with zero heavy Postgres load, powering live product prompts and experiments.
 - Hardened the shared Spark platform for all teams (S3 startup fix + core stream crash recovery).
 - Saved weeks of engineering time by avoiding a premature second streaming pipeline once production telemetry confirmed simple indexed lookups added negligible DB load.
 
 ## Key Learnings
 
-- Verify in production as fast as you ship, because live telemetry catches silent bugs green tests miss.
-- Controlled duplication pays off when blast radius is isolated and the consolidation path is explicit.
-- Blameless data accelerates cross-team fixes. Attributing 74% of tail latency ended guesswork.
-
-Next: **[Backfilling 4.4M Users Safely](/case-studies/ml-backfill-4m-users)**
+- Agent autonomy should stop at system boundaries: local unit tests validate a single service, but cross-service contracts still need human architecture review.
+- Controlled duplication beats premature consolidation when blast radius is high, as long as schemas and trigger logic stay aligned for a clean future merge.
+- End-to-end latency attribution is a roadmap tool, not just debugging. Proving where bottlenecks sit lets you help product reprioritize and delegate fixes to the owning team instead of optimizing the wrong layer.
 
 Dealing with database-bound ML services? Contact us today!
 
@@ -122,7 +115,7 @@ Dealing with database-bound ML services? Contact us today!
 
 | **Root Cause** | **Share of Slow Users** | **Users Affected** | **Observed Symptom** |
 | :--- | :--- | :--- | :--- |
-| Backend Kafka consumer rebalances | **47.6%** | 131 | 36–329s pauses during monolith deploys on shared consumer group |
+| Backend Service Kafka consumer rebalances | **47.6%** | 131 | 36–329s pauses during Backend Service deploys on shared consumer group |
 | Kubernetes Spot executor evictions | **26.5%** | 73 | 36 streaming executors lost across 16 hours |
 | Upstream batch sequencing | **25.8%** | 71 | Multi-stage webhook delivery (`30d` → `365d`) |
 | Async ML Service | **0.0%** | 0 | Steady 110ms p50 / 270ms p95, 0 DLQ |
