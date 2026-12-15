@@ -32,10 +32,10 @@ We built an ML service that prompts ~40K blocked signups/month to link missing a
 
 ## The Problem: A Slow Noisy Neighbor Taking Down Shared Infrastructure
 
-Right after bank connection, v1 ran synchronously over HTTP: it executed a heavy **180-day multi-`LEFT JOIN LATERAL` query** on a shared Postgres read replica and computed behavioral features in Python on the fly. Under load, it broke in two ways:
+Right after signup, v1 ran synchronously over HTTP: it executed a heavy **180-day multi-`LEFT JOIN LATERAL` query** on a shared Postgres read replica and computed behavioral features in Python on the fly. Under load, it broke in two ways:
 
 - It degraded other services by consuming **>50% of replica DB time**, spiking replication lag to **215–660s** across 5 incidents while a sibling replica with no ML reads sat at **0s lag**.
-- Even after cutting batch sizes (`50 → 20 → 10`), inference stalled at **~28s p95** with **23K production errors** and 30-minute background queue backups.
+- Even after repeatedly shrinking request batch sizes, inference stalled at **~28s p95** with **23K production errors** and 30-minute background queue backups.
 
 Re-enabling it triggered another outage within **26 hours**, forcing a second shutoff. To turn it back on, we needed **0 heavy Postgres queries** and **<6s** end-to-end latency.
 
@@ -45,10 +45,10 @@ Re-enabling it triggered another outage within **26 hours**, forcing a second sh
 
 Every design choice traded localized overhead for lower blast radius and faster delivery:
 
-- Although sharing the existing streaming feature pipeline would have cut compute costs, our model was still iterating on features (pruning 19 zero-gain ones), so it wasn't worth risking ML services on the critical path of a $300M+ ARR product. I ran an isolated streaming pipeline instead.
+- Although sharing the existing streaming feature pipeline would have cut compute costs, our model was still iterating on features (pruning low-signal features), so it wasn't worth risking ML services on the critical path of a $300M+ ARR product. I ran an isolated streaming pipeline instead.
 - To keep that isolation reversible instead of creating permanent duplicate infrastructure, I kept our stream's trigger logic, schemas, and optimizations aligned with the core pipeline so both could merge cleanly once features stabilized.
 - A few remaining features lived on a different event lifecycle and couldn't share the main stream's trigger, but only required simple indexed `SELECT`s. Rather than spending weeks building a second streaming pipeline, I kept those queries monitored with a clear fallback to stream them if they ever caused load, which proved unnecessary.
-- Because onboarding could tolerate eventual consistency under a `<6s` SLA, holding synchronous HTTP connections open across feature computation and inference wasn't viable. I traded request-response simplicity for async Kafka/Avro, isolating the backend from ML latency spikes.
+- Because onboarding could tolerate eventual consistency under a `<6s` SLA, holding synchronous HTTP connections open across feature computation and inference wasn't viable. I traded request-response simplicity for async Kafka, isolating the Backend Service from ML latency spikes.
 
 I broke the architecture into scoped tickets and ran AI agents in parallel like mid-level engineers, questioning their choices. System design and metrics stayed mine. That paid off when an agent wrongly marked the work done because it confused ML latency with our end-to-end SLA.
 
@@ -60,12 +60,12 @@ Our model relied on a few shared features already computed by the core streaming
 
 ### 2. Why Agent Autonomy Stops at System Boundaries
 
-New signups with zero records were getting stuck. I gave an AI agent more autonomy to fix it, and its change (making the stream emit even for users with zero records) passed every unit test. In production, live inference success dropped nearly in half. Because stream events didn't distinguish new signups from existing users, the change corrupted existing users' cached features and broke trigger-logic parity with the core pipeline. We reverted and handled zero-record signups in the backend with a timeout job, reinforcing why agents can fix local bugs but shouldn't own changes across system boundaries.
+New signups with zero records were getting stuck. I gave an AI agent more autonomy to fix it, and its change (making the stream emit even for users with zero records) passed every unit test. In production, live inference success dropped nearly in half. Because stream events didn't distinguish new signups from existing users, the change corrupted existing users' cached features and broke trigger-logic parity with the core pipeline. We reverted and handled zero-record signups in the Backend Service with a timeout job, reinforcing why agents can fix local bugs but shouldn't own changes across system boundaries.
 
 ### 3. Fixing Shared Platform Bugs Beyond My Own Service
 
 - While our ML service still depended on the core streaming pipeline, our dashboard caught it stuck in a checkpoint deserialization crash loop after a schema change. Rather than staying blocked on another team, I shipped a backward-compatible zero-padding fix that recovered their stream without wiping state.
-- Fresh Spark deployments across the company routinely crashed on missing S3 checkpoint directories, forcing manual CLI workarounds during incidents. I traced the bug to our shared checkpoint manager and shipped a self-healing startup and IAM fix for every team on the shared checkpoint manager.
+- Fresh Spark deployments across the company routinely crashed on missing S3 checkpoint directories, forcing manual CLI workarounds during incidents. I traced the bug to our shared checkpoint manager and shipped a self-healing startup and IAM fix for every team on the platform.
 
 ### 4. Turning End-to-End Attribution Into Roadmap Prioritization
 
@@ -79,8 +79,8 @@ I used those findings to help our PM reprioritize the remaining tail work out of
 | :--- | :--- | :--- | :--- |
 | **Inference p95** | ~28 s (legacy Postgres) | **<270 ms** (110ms p50) | **100×+ faster** |
 | **End-to-End p95** | Disabled (HTTP timeouts) | **2.5–3.0 s** | **Beats <6s SLA** |
-| **Spark Stream Lag p95** | 31.45 s (untuned stream) | **2.18 s** | **14× faster** |
-| **Heavy Postgres Queries** | ~180K/day (>50% DB time) | **0** (simple indexed SELECT) | **Zero outages** |
+| **Spark Stream Lag p95** | 31.5 s (untuned stream) | **2.2 s** | **14× faster** |
+| **Heavy Postgres Queries** | ~180K/day (>50% DB time) | **0** | **Zero outages** |
 | **DLQ / Errors** | 23K errors / timeouts | **0 DLQ** | Legacy HTTP retired |
 
 ### Business & Organizational Impact
@@ -117,7 +117,7 @@ Dealing with database-bound ML services? Contact us today!
 | :--- | :--- | :--- | :--- |
 | Backend Service Kafka consumer rebalances | **47.6%** | 131 | 36–329s pauses during Backend Service deploys on shared consumer group |
 | Kubernetes Spot executor evictions | **26.5%** | 73 | 36 streaming executors lost across 16 hours |
-| Upstream batch sequencing | **25.8%** | 71 | Multi-stage webhook delivery (`30d` → `365d`) |
+| Upstream batch sequencing | **25.8%** | 71 | Multi-stage webhook delivery (partial → full history) |
 | Async ML Service | **0.0%** | 0 | Steady 110ms p50 / 270ms p95, 0 DLQ |
 
 ### Appendix C: Tech Stack
