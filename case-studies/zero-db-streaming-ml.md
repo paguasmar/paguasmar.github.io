@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "How I Resurrected a Disabled ML Service: From Shared-DB Outages to <270ms Streaming"
-subtitle: Eliminating Noisy-Neighbor Database Degradation and 28s Latencies with Isolated RocksDB Streaming
+title: "From Shared-DB Outages to <270ms ML Streaming"
+subtitle: Rebuilding a Disabled ML Service with RocksDB Streaming
 share-title: "Data Nautical | From Shared-DB Outages to <270ms ML Streaming"
 ---
 

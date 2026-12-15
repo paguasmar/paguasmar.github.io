@@ -86,7 +86,8 @@ Follow the exact template in [reference.md](reference.md). Enforce these editori
 - **Check baseline provenance in every Results table (one clean value per cell):** Never put mid-migration v1 numbers (e.g., an untuned Spark stream's `31.45s` lag or initial streaming E2E's `~40s`) under a `Legacy` column header if the legacy system didn't even have that component or metric, and never cram two competing baseline numbers into one cell (`30s timeouts; ~40 s initial stream`). Use `Before` / `After` headers and one crisp, honest baseline per row (e.g., `~28 s (legacy Postgres)`, `Disabled (HTTP timeouts)`, `31.45 s (untuned stream)`) so no interviewer can poke a factual hole in the table.
 - **Staff-altitude `## Key Learnings` ("Would a Junior say this?" filter):** Every bullet in `## Key Learnings` must reflect Staff-level judgment on architecture, reversible trade-offs, cross-functional prioritization/delegation, or AI governance—never generic software-engineering truisms (*"verify in production"*, *"tests don't catch everything"*, *"blameless data accelerates fixes"*). If a bullet wouldn't resonate with a Principal Engineer, rewrite it or cut it.
 - **Brand CTA:** End main content (before `## Appendix`) with a tailored 1-line hook and `[Contact Us](/contact){: .btn .btn-primary }`.
-- **Jekyll quirks:**
+- **Jekyll quirks & hero title limits:**
+  - Keep frontmatter `title:` short (**≤55 chars**, ~2–3 hero lines) and `subtitle:` under **≤65 chars** (1 line). Beautiful-Jekyll renders hero titles very large, so longer titles wrap into 5–6 lines and push the TL;DR below the fold.
   - Quote `title:` and `share-title:` in YAML frontmatter whenever they contain `:` or `<`.
   - `assets/css/custom.css` hides `<hr>` (`hr { display: none !important; }`) and automatically styles dark-mode tables and code blocks.
 
