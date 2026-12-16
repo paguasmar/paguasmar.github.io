@@ -18,7 +18,7 @@ Tags:
 
 **Solution**:
 - Isolated streaming feature pipeline
-- End-to-end telemetry built alongside delivery
+- One shared end-to-end dashboard across Backend and ML
 - Fast indexed SELECTs monitored instead of a second stream
 
 **Impact**:
@@ -102,7 +102,7 @@ Dealing with database-bound ML services? Contact us today!
 | :--- | :--- | :--- |
 | Merge into shared core stream | Shared 300+ MB state | High (discovery feature churn risks core schema & checkpoint resets) |
 | Read from 2 independent Redis views at inference | Split across 2 jobs | High (cross-stream race condition caused 100% skipped predictions) |
-| **Isolated stream + 11 duplicated shared features** | **+5 KB/user (~50 MB / 10K daily signups; zero added pods/RAM)** | **Zero impact on core stream; atomic write; separated fields for v2 merge** |
+| **Isolated stream + 11 duplicated shared features** | **+5 KB/user (~50 MB / 10K daily signups; zero added pods/RAM)** | **Zero impact on core stream; atomic write; separated fields for future merge** |
 
 ### Appendix B: End-to-End Latency Attribution (`n = 4,896` Users, 275 Slow `>6s`)
 
