@@ -79,12 +79,11 @@ Tags:
 
 *[Optional 1–2 sentence plain paragraph (no `Workflow note:` prefix) only if AI coding agents played a meaningful role; focus on architecture, live verification dashboards, diff review, and production auditing.]*
 
-## The Real Engineering Challenges (Where Code Generation Isn't Enough)
+## The Real Engineering Challenges
 
-### 1. [Architectural Trade-Off / Blast Radius Decision]
-### 2. [Silent Production Failure Caught by Telemetry / Canaries]
-### 3. [Cross-Team / Platform Hardening or Low-Level Runtime Bug]
-### 4. [Cross-Functional Prioritization, Delegation, or Operational Judgment Under Live Load]
+### 1. [Cross-Team Architectural Negotiation / Blast Radius Trade-Off]
+### 2. [Cross-Functional Prioritization, Delegation, or Cost Discipline]
+### 3. [Honest End-to-End Observability or Shared Platform Hardening]
 
 *[Optional second visual ONLY if it reinforces Staff-level architecture or scale/trade-off signal — never burn a full-width chart on a narrow debug query whose numbers belong in one sentence + an Appendix table.]*
 
@@ -219,7 +218,11 @@ Staff/Principal engineers who read systems blogs daily immediately notice coined
 | `single-write atomicity` | `atomic write` / `writing the full feature vector atomically` / `single-writer ownership` |
 | `trigger barriers` | `trigger logic` / `emission triggers` |
 | `evaluation skips` | `skipped predictions` |
-| `End-to-End Tail Attribution` / `tail lag` | `End-to-End Latency Attribution` / `tail latency` |
+| `End-to-End Tail Attribution` / `tail lag` / `tail` | `End-to-End Latency Attribution` / `latency outliers` / `bottlenecks` (never use the word `tail`) |
+| `duplicated state cost` / `permanent lock-in` | `duplicate infrastructure costs` / `maintaining two pipelines long-term` |
+| `joining our stream with shared features` | `reading both streams' feature views at inference` |
+| `I forced a priority trade-off` / `I pushed our engineer` / `PM refused` | `we aligned on priorities` / `I proposed ... with our engineer` / `PM pushed back on` |
+| `breached 6s` / `~1.5% of users, p99 not p95` | `breached the SLA` / `rare outliers outside our SLA` |
 | `Audited Hybrid Streaming` | `Isolated Hybrid Streaming` |
 | `Bounded Duplication` | `Controlled Duplication` |
 | `v2 exit ramp` | `consolidation path` |

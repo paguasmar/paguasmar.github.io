@@ -52,26 +52,19 @@ Every design choice traded localized overhead for lower blast radius and faster 
 
 I broke the architecture into scoped tickets and ran AI agents in parallel like mid-level engineers, questioning their choices. System design and metrics stayed mine. That paid off when an agent wrongly marked the work done because it confused ML latency with our end-to-end SLA.
 
-## The Real Engineering Challenges (Where Code Generation Isn't Enough)
+## The Real Engineering Challenges
 
-### 1. Controlled Duplication Over Fragile Cross-Stream Coupling
+### 1. Negotiating an Isolated Stream Under Platform Pushback
 
-Our model relied on a few shared features already computed by the core streaming pipeline, but joining both Redis views at inference failed. A race condition between the two streams caused **100% skipped predictions**. Papering over the race with sleep-and-requeue retries on the ML service (as an AI agent suggested) was fragile, and merging early into the core pipeline meant repeated schema changes that had previously caused downtime on $300M+ ARR critical-path ML services. Instead, I ran the memory math (Appendix A) and duplicated those shared features inside our isolated stream so one job writes the full feature vector atomically.
+Data Platform and Platform Engineering pushed back on running a second stream over duplicate infrastructure costs and maintaining two pipelines long-term. Yet modifying the core stream during feature iteration risked downtime on $300M+ ARR models, and reading both streams' feature views at inference hit a race condition causing **100% skipped predictions**. I aligned with the core pipeline owner, proved in an RFC that duplicating shared features in our stream fixed the race with minimal memory (Appendix A), and won same-day Platform sign-off by scoping it to new signups with aligned schemas for a future merge.
 
-### 2. Why Agent Autonomy Stops at System Boundaries
+### 2. Unifying Siloed Observability Around Honest End-to-End Metrics
 
-New signups with zero records were getting stuck. I gave an AI agent more autonomy to fix it, and its change (making the stream emit even for users with zero records) passed every unit test. In production, live inference success dropped nearly in half. Because stream events didn't distinguish new signups from existing users, the change corrupted existing users' cached features and broke trigger-logic parity with the core pipeline. We reverted and handled zero-record signups in the Backend Service with a timeout job, reinforcing why agents can fix local bugs but shouldn't own changes across system boundaries.
+The Backend Service and Async ML Service were tracked on separate dashboards in different tools. Leadership looking at the ML dashboard saw ~200ms latency and assumed onboarding was healthy while real users waited over 10s end-to-end. I proposed merging both views into one shared dashboard with our backend engineer, standardizing on the dashboard leadership already used, and deliberately replaced my flattering ML latency panel at the top with end-to-end latency while keeping ML latency beside it for stage-level triage. That exposed the true user wait time to leadership and gave both teams one source of truth for the SLA.
 
-### 3. Fixing Shared Platform Bugs Beyond My Own Service
+### 3. Turning Latency Attribution Into Priority Trade-Offs and Cost Discipline
 
-- While our ML service still depended on the core streaming pipeline, our dashboard caught it stuck in a checkpoint deserialization crash loop after a schema change. Rather than staying blocked on another team, I shipped a backward-compatible zero-padding fix that recovered their stream without wiping state.
-- Fresh Spark deployments across the company routinely crashed on missing S3 checkpoint directories, forcing manual CLI workarounds during incidents. I traced the bug to our shared checkpoint manager and shipped a self-healing startup and IAM fix for every team on the platform.
-
-### 4. Turning End-to-End Attribution Into Roadmap Prioritization
-
-Tuning Spark streaming and Kafka cut stream lag **14×**, yet end-to-end p95 still breached our 6s SLA. With limited capacity left in the quarter and another time-sensitive project I was leading, I traced end-to-end latency across every service to find where effort would actually move the needle. The Async ML Service wasn't the bottleneck at all; Backend Service stalls drove almost half of all SLA breaches, nearly double the next largest cause (full breakdown in Appendix B).
-
-I used those findings to help our PM reprioritize the remaining tail work out of my queue and scoped and delegated the Backend Service fix to a backend engineer. That freed me to deliver my other project on time while end-to-end latency hit our OKR with significant margin.
+Tuning Spark cut stream lag **14×**, yet end-to-end latency still breached the SLA. Tracing every stage proved Backend Service consumer rebalances caused almost half of all breaches, with Spark Spot evictions second (Appendix B). When our PM pushed back on relaxing the SLA despite my limited capacity, we aligned on priorities, moving non-ML fixes off my queue and delegating consumer-group isolation to Backend. When Data Platform questioned moving Spark off Spot, I re-checked the data, confirmed evictions were rare outliers outside our SLA, and kept Spot to avoid overpaying. Once Backend's fix landed, end-to-end latency beat the SLA.
 
 ## The Results: From Disabled to Sub-3s Streaming
 
@@ -86,14 +79,14 @@ I used those findings to help our PM reprioritize the remaining tail work out of
 ### Business & Organizational Impact
 
 - Re-enabled real-time onboarding inference across all daily signups with zero heavy Postgres load, powering live product prompts and experiments.
-- Hardened the shared Spark platform for all teams (S3 startup fix + core stream crash recovery).
+- Aligned Data Platform, Platform Engineering, and Backend around a reversible streaming boundary and one shared end-to-end dashboard.
 - Saved weeks of engineering time by avoiding a premature second streaming pipeline once production telemetry confirmed simple indexed lookups added negligible DB load.
 
 ## Key Learnings
 
-- Agent autonomy should stop at system boundaries: local unit tests validate a single service, but cross-service contracts still need human architecture review.
-- Controlled duplication beats premature consolidation when blast radius is high, as long as schemas and trigger logic stay aligned for a clean future merge.
-- End-to-end latency attribution is a roadmap tool, not just debugging. Proving where bottlenecks sit lets you help product reprioritize and delegate fixes to the owning team instead of optimizing the wrong layer.
+- Controlled duplication beats premature consolidation when blast radius is high, provided scope guardrails and aligned schemas keep a future merge clean.
+- Honest end-to-end metrics beat flattering local ones by aligning leadership and owning teams around real user wait time.
+- End-to-end attribution is a roadmap tool, letting you trade off capacity with product, delegate fixes to owning teams, and avoid unnecessary infra spend.
 
 Dealing with database-bound ML services? Contact us today!
 
@@ -108,7 +101,7 @@ Dealing with database-bound ML services? Contact us today!
 | **Design Option** | **State Footprint** | **Blast Radius & Operational Risk** |
 | :--- | :--- | :--- |
 | Merge into shared core stream | Shared 300+ MB state | High (discovery feature churn risks core schema & checkpoint resets) |
-| Join 2 independent Redis views at inference | Split across 2 jobs | High (cross-stream race condition caused 100% skipped predictions) |
+| Read from 2 independent Redis views at inference | Split across 2 jobs | High (cross-stream race condition caused 100% skipped predictions) |
 | **Isolated stream + 11 duplicated shared features** | **+5 KB/user (~50 MB / 10K daily signups; zero added pods/RAM)** | **Zero impact on core stream; atomic write; separated fields for v2 merge** |
 
 ### Appendix B: End-to-End Latency Attribution (`n = 4,896` Users, 275 Slow `>6s`)
