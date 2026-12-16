@@ -1,9 +1,9 @@
 ---
 name: write-case-study
-description: Create, update, and verify anonymized technical case studies for Pedro Marques's Data Nautical portfolio (paguasmar.github.io), including primary-source fact-checking, Jekyll formatting, 2x retina architecture/data diagrams, and index card updates. Use when writing, rewriting, or adding a case study, engineering story, or portfolio article in paguasmar.github.io.
+description: Create, update, and verify anonymized technical case studies for Pedro Marques's personal engineering portfolio (paguasmar.github.io), including primary-source fact-checking, Jekyll formatting, 2x retina architecture/data diagrams, and index card updates. Use when writing, rewriting, or adding a case study, engineering story, or portfolio article in paguasmar.github.io.
 ---
 
-# Write Data Nautical Case Study
+# Write Portfolio Case Study
 
 Workflow for drafting high-signal, anonymized Staff/Senior engineering case studies in `paguasmar.github.io` (`datanautical.com`).
 
@@ -15,9 +15,9 @@ Copy and track every step before finishing:
 Case Study Progress:
 - [ ] Step 1: Verify the REAL problem & metrics from primary sources
 - [ ] Step 2: Decide scope (1 post vs. 2-part series)
-- [ ] Step 3: Draft `case-studies/<slug>.md` using Data Nautical structure
+- [ ] Step 3: Draft `case-studies/<slug>.md` using portfolio structure
 - [ ] Step 4: Create & visually inspect 2x retina PNG diagrams
-- [ ] Step 5: Update `case-studies.md` index card & cross-links
+- [ ] Step 5: Update `index.md` index card & cross-links
 - [ ] Step 6: Run mandatory anonymization & accuracy audit
 ```
 
@@ -39,7 +39,7 @@ Do **not** draft `## The Problem` from a single metric or high-level summary. We
 
 ## Step 2: Scope, Series Split & Hard Character Budgets
 
-Existing Data Nautical case studies are crisp **3–4 minute reads** (`4,500–6,500` visible characters / `~750–950` words excluding Appendix). **Never write walls of text or unnecessary background context.**
+Existing portfolio case studies are crisp **3–4 minute reads** (`4,500–6,500` visible characters / `~750–950` words excluding Appendix). **Never write walls of text or unnecessary background context.**
 
 Enforce these **hard per-section visible character budgets** (derived directly from the 4 original portfolio case studies; never exceed a cap by more than ~10%):
 
@@ -60,7 +60,7 @@ If a project has two distinct acts (e.g., **real-time serving architecture** vs.
 
 Follow the exact template in [reference.md](reference.md). Enforce these editorial standards:
 
-- **Voice:** First-person (`I built...`, `Here is how I...`), direct, pragmatic, blameless. Write for hiring managers, Staff/Principal engineers, and Data Nautical consulting leads.
+- **Voice:** First-person (`I built...`, `Here is how I...`), direct, pragmatic, blameless. Write for hiring managers and Staff/Principal engineers—zero agency, consultancy, or promotional tone.
 - **Zero em-dashes (`—`) anywhere in case study prose:** Never use `—` to join clauses. Separate ideas into crisp sentences with periods, or use commas/parentheses where natural. Also verify with `Grep` that zero `—` characters appear in any new or edited case study before finishing.
 - **No AI-style `Label:` lead-ins anywhere in the case study:** Never start any bullet point or paragraph with a mini-heading followed by a colon (e.g., ❌ `- **Degrading other services:** ...`, ❌ `- Inference: **<270ms p95**`, ❌ `**Workflow note:** ...`), and avoid `**Bold mini-heading** — ...` bullets. Write every bullet directly as a natural phrase or sentence (e.g., ✅ `- **<270ms p95** inference latency (down from 28s)`, ✅ `- It degraded other services by consuming **>50% of replica DB time**...`). Only the top-level TL;DR labels (`**Problem**:`, `**Solution**:`, `**Impact**:`) use colons.
 - **Use universal engineering terms in prose, no unmotivated tech name-dropping:** Say `23K production errors` instead of `23K Sentry errors`, `background queues` instead of `Sidekiq`, etc. Never headline or name-drop a specific technology (`RocksDB`, `Feast`, etc.) in the title, subtitle, intro, TL;DR, or main narrative unless the article actually explains how that specific tool caused or solved a problem—otherwise keep it exclusively in tags and `Appendix C: Tech Stack`.
@@ -85,7 +85,7 @@ Follow the exact template in [reference.md](reference.md). Enforce these editori
 - **AI coding workflow note (only when relevant, ≤260 chars):** Include one tight 2-sentence paragraph (no `Workflow note:` label prefix, zero hype) showing **Staff-level AI governance and ownership**—never write *"I delegated boilerplate"* (sounds hands-off) or passive *"across scoped tickets"* (sounds like someone else broke down the work). Make explicit that *you* designed the architecture and decomposed the tickets, orchestrated agents in parallel like mid-level engineers, and cite a concrete example where you caught an agent error (e.g., confusing ML latency with end-to-end SLA). Optionally add at most **one** crisp inline parenthetical in `## The Real Engineering Challenges` (e.g., `(as an AI agent suggested)`) when vetoing a concrete architectural smell; avoid mentioning AI more than twice per post.
 - **Check baseline provenance in every Results table (one clean value per cell):** Never put mid-migration v1 numbers (e.g., an untuned Spark stream's `31.45s` lag or initial streaming E2E's `~40s`) under a `Legacy` column header if the legacy system didn't even have that component or metric, and never cram two competing baseline numbers into one cell (`30s timeouts; ~40 s initial stream`). Use `Before` / `After` headers and one crisp, honest baseline per row (e.g., `~28 s (legacy Postgres)`, `Disabled (HTTP timeouts)`, `31.45 s (untuned stream)`) so no interviewer can poke a factual hole in the table.
 - **Staff-altitude `## Key Learnings` ("Would a Junior say this?" filter):** Every bullet in `## Key Learnings` must reflect Staff-level judgment on architecture, reversible trade-offs, cross-functional prioritization/delegation, or AI governance—never generic software-engineering truisms (*"verify in production"*, *"tests don't catch everything"*, *"blameless data accelerates fixes"*). If a bullet wouldn't resonate with a Principal Engineer, rewrite it or cut it.
-- **Brand CTA:** End main content (before `## Appendix`) with a tailored 1-line hook and `[Contact Us](/contact){: .btn .btn-primary }`.
+- **No promotional CTAs:** Never add consulting hooks, `Contact Us` buttons, or Calendly links. End main content cleanly after `## Key Learnings` (and any Part 1/Part 2 cross-link) before `---` / `## Appendix`.
 - **Jekyll quirks & hero title limits:**
   - Keep frontmatter `title:` short (**≤55 chars**, ~2–3 hero lines) and `subtitle:` under **≤65 chars** (1 line). Beautiful-Jekyll renders hero titles very large, so longer titles wrap into 5–6 lines and push the TL;DR below the fold.
   - Quote `title:` and `share-title:` in YAML frontmatter whenever they contain `:` or `<`.
@@ -117,10 +117,10 @@ Beautiful-Jekyll does **not** render Mermaid natively, and ASCII diagrams look u
 
 ## Step 5: Update Index & Cross-Links
 
-1. Add a new glassmorphism card at the top of `case-studies.md` using the card template in [reference.md](reference.md).
+1. Add a new glassmorphism card at the top of `index.md` using the card template in [reference.md](reference.md).
    - Alternate badge colors across neighboring cards (`var(--accent-cyan); color: #000;` vs. `var(--accent-blue); color: #FFF;`).
    - HTML-escape `<`, `>`, and `&` (`&lt;`, `&gt;`, `&amp;`) inside card titles and descriptions.
-2. If updating a title or writing a multi-part series, synchronize the title and link across `case-studies.md` and all sibling studies.
+2. If updating a title or writing a multi-part series, synchronize the title and link across `index.md` and all sibling studies.
 
 ---
 

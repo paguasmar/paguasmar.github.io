@@ -2,7 +2,7 @@
 layout: page
 title: How I Saved 103 Hours of Analyst Time per Month with a Simple Automation Solution
 subtitle: Transforming Manual Query Runs into an Efficient Scheduled System
-share-title: Data Nautical | How I Saved 103 Hours of Analyst Time per Month
+share-title: "Pedro Marques | How I Saved 103 Hours of Analyst Time per Month"
 ---
 
 [Pedro Marques](https://www.linkedin.com/in/paguasmar/)
@@ -63,9 +63,6 @@ What looked like an easy task turned out to be difficult. The original plan was 
 
 Because I needed to finish quickly, I first suggested a solution that would take three weeks. The client didn't like this idea because they thought I was overengineering. Things got better when the client asked a basic question about how big the files could be. After talking with the analysts, I found out that limiting files to 100MB would work well for everyone. This simple solution helped me avoid making big changes to the system.
 
-Dealing with similar integration challenges? Contact us today!
-
-[Contact Us](/contact){: .btn .btn-primary }
 ### Building Trust Through Collaboration
 
 I had more problems with the other system. When queries started failing, I didn't blame the other system owner. Instead, I showed them clear information about what went wrong and asked if we could work together to fix it. This helped us work well as a team instead of having arguments.

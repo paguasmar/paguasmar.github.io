@@ -2,7 +2,7 @@
 layout: page
 title: "How I Backfilled ML Predictions for 4.4M Users Without Breaking Postgres (or Firing 115K Accidental LLM Calls)"
 subtitle: Solving the Streaming Cold-Start Paradox with Right-Sized Iceberg Batch, Cross-Pillar Guardrails, and Production Canaries
-share-title: "Data Nautical | Backfilling ML Predictions for 4.4M Users Safely"
+share-title: "Pedro Marques | Backfilling ML Predictions for 4.4M Users Safely"
 ---
 
 <!--
@@ -98,11 +98,7 @@ Instead of trusting green unit tests before 4.4M primary Postgres writes, I ran 
 - Audit downstream consumers before ramping. Ten minutes in the monolith prevented ~115K accidental LLM calls.
 - Gate large-scale ramps on live canaries. Measuring `2/52` DB load made 4.42M writes boring.
 
-Part 1: **[From Shared-DB Outages to <270ms Streaming](/case-studies/zero-db-streaming-ml)**
-
-Planning a high-scale ML backfill? Contact us today!
-
-[Contact Us](/contact){: .btn .btn-primary }
+Part 1: **[From Shared-DB Outages to <270ms ML Streaming](/case-studies/zero-db-streaming-ml)**
 
 ---
 

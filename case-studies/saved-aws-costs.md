@@ -2,7 +2,7 @@
 layout: page
 title: "AWS Cost Optimization: How I Saved $714/Month in AWS Costs in Just 8 Hours"
 subtitle: A Data Engineer's Guide to Turning 8 Hours into $8,568 Annual AWS Savings
-share-title: "Data Nautical | AWS Cost Optimization: How I Saved $714/Month in AWS Costs in Just 8 Hours"
+share-title: "Pedro Marques | AWS Cost Optimization: How I Saved $714/Month in AWS Costs in Just 8 Hours"
 description: "Learn how a Data Engineer reduced AWS costs by $8,568 Annual through Secret Manager optimization and resource management. Real-world case study with actionable steps for CTOs and Engineering Leaders."
 
 ---
@@ -99,10 +99,6 @@ However, implementing it wasn't straightforward. The implementation hit a roadbl
 Since the Tech Lead owned the platform code and was on vacation, I played it safe and used the older version. Yes, I could have done the upgrade in two hours, but breaking someone else's system while they're away didn't feel right.
 
 This wasn't just about the technical fix - it was about respecting team ownership and keeping our systems reliable. Sometimes the best technical solution isn't the best team solution.
-
-Looking to optimize your AWS infrastructure costs? Book a free consultation to discuss your specific needs.
-
-[Contact Us](/contact){: .btn .btn-primary }
 
 ## Cloud Cost Optimization Results
 

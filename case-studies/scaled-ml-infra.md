@@ -2,7 +2,7 @@
 layout: page
 title: "How I Scaled MLOps Infrastructure for 3 Models in One Week with CI/CD"
 subtitle: Safeguarding $1.9M Monthly Churn Insights Through Automated Validation and Gates
-share-title: "Data Nautical | How I Scaled MLOps Infrastructure for 3 Models in One Week with CI/CD"
+share-title: "Pedro Marques | How I Scaled MLOps Infrastructure for 3 Models in One Week with CI/CD"
 
 ---
 
@@ -109,10 +109,6 @@ The impact was immediate and measurable:
 - Prioritize automation for critical business checks to protect revenue goals.
 - Design for scale and audit from day one.
 - Balance speed with gates to ensure safe promotions.
-
-Dealing with ML deployment challenges? Contact us for tailored MLOps solutions!
-
-[Contact Us](/contact){: .btn .btn-primary }
 
 How does your team handle ML validation?
 

@@ -2,7 +2,7 @@
 layout: page
 title: "How I Cut Model Training Time by 93% with Snowflake-Powered MLOps"
 subtitle: "How MLOps Saved $1.8M in ARR for a SaaS Giant"
-share-title: "Data Nautical | How I Cut Model Training Time by 93% with Snowflake-Powered MLOps"
+share-title: "Pedro Marques | How I Cut Model Training Time by 93% with Snowflake-Powered MLOps"
 
 ---
 
@@ -81,10 +81,6 @@ grid_search = SnowGridSearchCV(
 with parallel_backend('threading'):
 	grid_search.fit(train_df)
 ```
-
-Dealing with similar MLOps scaling challenges? Contact us today!
-
-[Contact Us](/contact){: .btn .btn-primary }
 
 When the Chief Data Officer reviewed the results, he noted the results "looked pretty good".
 

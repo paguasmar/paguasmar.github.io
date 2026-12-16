@@ -2,7 +2,7 @@
 layout: page
 title: "From Shared-DB Outages to <270ms ML Streaming"
 subtitle: Rebuilding a Disabled ML Service with Isolated Streaming
-share-title: "Data Nautical | From Shared-DB Outages to <270ms ML Streaming"
+share-title: "Pedro Marques | From Shared-DB Outages to <270ms ML Streaming"
 ---
 
 <!--

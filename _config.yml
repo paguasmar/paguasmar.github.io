@@ -1,21 +1,16 @@
 # Basic Site Settings
 remote_theme: daattali/beautiful-jekyll
-title: "DATA NAUTICAL"
-description: "Your Data, Our Expertise: Together We Innovate. We specialize in data pipeline optimization, advanced analytics, and fostering a data-driven culture. Discover tailored solutions that drive efficiency and maximize ROI for your business. Contact us today!"
+title: "Pedro Marques"
+description: "Engineering notes and architecture case studies on streaming ML, MLOps, and large-scale data systems by Pedro Marques."
 url: "https://datanautical.com"
-author: "Data Nautical"
-avatar: "/imgs/logo.png"
-#title-img: "/imgs/title_img_data_nautical.png"
-#url-pretty: "DataNautical.com"
+author: "Pedro Marques"
+avatar: "/imgs/me.jpg"
 
 # Navbar Links
 navbar-links:
-  Home: "/"
-  Case Studies: "/case-studies"
-  About: "https://www.linkedin.com/in/paguasmar/"
-  Services: "/services"
-  Contact Us: "/contact"
-  Schedule a Call: "https://calendly.com/pm19/30min"
+  Case Studies: "/"
+  LinkedIn: "https://www.linkedin.com/in/paguasmar/"
+  GitHub: "https://github.com/paguasmar"
 
 # Social Network Links - Too slow
 #social-network-links:
@@ -39,7 +34,7 @@ site-css:
 
 # SEO Related
 google_site_verification: Bn0CnJFS5PimjF6atbrryLrEqz6QvN8uzAtw2I1RSWI
-keywords: "Data Nautical,Pedro Águas Marques,Data Consultancy,Data Pipeline Optimization,Advanced Analytics Solutions,Data Engineering Services,Machine Learning Integration,Cloud Data Solutions,ETL Process Automation,Data-Driven Culture Workshops,Business Intelligence Consulting,Custom Data Solutions"
+keywords: "Pedro Marques,MLOps,Streaming ML,Data Engineering,PySpark,Machine Learning Systems,Distributed Systems,Architecture Case Studies"
 
 plugins:
   - jekyll-relative-links

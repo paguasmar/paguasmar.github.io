@@ -39,7 +39,7 @@ Save as `case-studies/<slug>.md`:
 layout: page
 title: "How I [Outcome]: From [Concrete Pain] to [Verified Result]"
 subtitle: [Mechanism + key architectural differentiators]
-share-title: "Data Nautical | [Short Punchy Title]"
+share-title: "Pedro Marques | [Short Punchy Title]"
 ---
 
 <!--
@@ -107,10 +107,6 @@ Tags:
 
 *(Optional series cross-link: Next in this series: **[Part 2 Title](/case-studies/<part-2-slug>)**)*
 
-[1-line consulting question matching this case study's theme]? Contact us today!
-
-[Contact Us](/contact){: .btn .btn-primary }
-
 ---
 
 ## Appendix
@@ -126,9 +122,9 @@ Tags:
 
 ---
 
-## 2. `case-studies.md` Index Card Template
+## 2. `index.md` Case Study Card Template
 
-Insert at the top of `<div class="row">` in `case-studies.md`. Alternate badge styles between neighboring cards:
+Insert at the top of `<div class="row">` in `index.md`. Alternate badge styles between neighboring cards:
 - Cyan badge: `style="background: var(--accent-cyan); color: #000;"`
 - Blue badge: `style="background: var(--accent-blue); color: #FFF;"`
 
