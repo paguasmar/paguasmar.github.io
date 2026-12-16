@@ -32,12 +32,12 @@ We built an ML service that prompts ~40K blocked signups/month to link missing a
 
 ## The Problem: A Slow Noisy Neighbor Taking Down Shared Infrastructure
 
-Right after signup, v1 ran synchronously over HTTP: it executed a heavy **180-day multi-`LEFT JOIN LATERAL` query** on a shared Postgres read replica and computed behavioral features in Python on the fly. Under load, it broke in two ways:
+Across signups and existing-user sweeps, v1 ran a **180-day multi-`LEFT JOIN LATERAL` query** on a shared Postgres read replica and computed features synchronously over HTTP. Under load, it broke in two ways:
 
-- It degraded other services by consuming **>50% of replica DB time**, spiking replication lag to **215–660s** across 5 incidents while a sibling replica with no ML reads sat at **0s lag**.
-- Even after repeatedly shrinking request batch sizes, inference stalled at **~28s p95** with **23K production errors** and 30-minute background queue backups.
+- It consumed **>50% of replica DB time**, causing multi-minute replication lag and degrading other services.
+- Despite shrinking batch sizes, inference stalled at **~28s p95** with **23K production errors** and 30-minute background queue backups.
 
-Re-enabling it triggered another outage within **26 hours**, forcing a second shutoff. To turn it back on, we needed **0 heavy Postgres queries** and **<6s** end-to-end latency.
+Re-enabling it quickly triggered another outage, forcing a second shutoff. Re-launching required **0 heavy Postgres queries** and **<6s** end-to-end latency.
 
 ## The Solution: Isolated Hybrid Streaming
 
