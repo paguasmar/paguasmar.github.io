@@ -88,10 +88,6 @@ Tuning Spark cut stream lag **14×**, yet end-to-end latency still breached the 
 - Honest end-to-end metrics beat flattering local ones by aligning leadership and owning teams around real user wait time.
 - End-to-end attribution is a roadmap tool, letting you trade off capacity with product, delegate fixes to owning teams, and avoid unnecessary infra spend.
 
-Dealing with database-bound ML services? Contact us today!
-
-[Contact Us](/contact){: .btn .btn-primary }
-
 ---
 
 ## Appendix
