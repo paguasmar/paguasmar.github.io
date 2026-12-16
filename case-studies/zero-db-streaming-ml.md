@@ -14,7 +14,7 @@ Tags:
 
 ## TL;DR
 
-**Problem**: An ML service powering onboarding prompts for ~40K blocked signups/month was hammering a shared Postgres replica, degrading other services, and hitting 28s p95.
+**Problem**: An ML service detecting unlinked bank accounts for ~40K ineligible signups/month was hammering a shared Postgres replica, degrading other services, and hitting 28s p95.
 
 **Solution**:
 - Isolated streaming feature pipeline
@@ -28,11 +28,11 @@ Tags:
 
 ---
 
-We built an ML service that prompts ~40K blocked signups/month to link missing accounts and qualify for a $300M+ ARR product. Under load, it hammered a shared Postgres replica and hit 28s p95. Here's how I rebuilt it on isolated streaming to reach <270ms.
+We built an ML service that detects unlinked bank accounts for ~40K ineligible signups/month, helping them qualify for a $300M+ ARR product. Under load, it hammered a shared Postgres replica and hit 28s p95. Here's how I rebuilt it on isolated streaming to reach <270ms.
 
 ## The Problem: A Slow Noisy Neighbor Taking Down Shared Infrastructure
 
-Across signups and existing-user sweeps, v1 ran a **180-day multi-`LEFT JOIN LATERAL` query** on a shared Postgres read replica and computed features synchronously over HTTP. Under load, it broke in two ways:
+Across signups and existing-user sweeps, v1 ran a **180-day multi-`LEFT JOIN LATERAL` transaction query** on a shared Postgres read replica and computed features synchronously over HTTP. Under load, it broke in two ways:
 
 - It consumed **>50% of replica DB time**, causing multi-minute replication lag and degrading other services.
 - Despite shrinking batch sizes, inference stalled at **~28s p95** with **23K production errors** and 30-minute background queue backups.
@@ -47,7 +47,7 @@ Every design choice traded localized overhead for lower blast radius and faster 
 
 - Although sharing the existing streaming feature pipeline would have cut compute costs, our model was still iterating on features (pruning low-signal features), so it wasn't worth risking ML services on the critical path of a $300M+ ARR product. I ran an isolated streaming pipeline instead.
 - To keep that isolation reversible instead of creating permanent duplicate infrastructure, I kept our stream's trigger logic, schemas, and optimizations aligned with the core pipeline so both could merge cleanly once features stabilized.
-- A few remaining features lived on a different event lifecycle and couldn't share the main stream's trigger, but only required simple indexed `SELECT`s. Rather than spending weeks building a second streaming pipeline, I kept those queries monitored with a clear fallback to stream them if they ever caused load, which proved unnecessary.
+- A few remaining features came from linked-account metadata rather than transactions, so they couldn't share the main stream's trigger, yet only required simple indexed `SELECT`s. Rather than spending weeks building a second streaming pipeline, I kept those queries monitored with a clear fallback to stream them if they ever caused load, which proved unnecessary.
 - Because onboarding could tolerate eventual consistency under a `<6s` SLA, holding synchronous HTTP connections open across feature computation and inference wasn't viable. I traded request-response simplicity for async Kafka, isolating the Backend Service from ML latency spikes.
 
 I broke the architecture into scoped tickets and ran AI agents in parallel like mid-level engineers, questioning their choices. System design and metrics stayed mine. That paid off when an agent wrongly marked the work done because it confused ML latency with our end-to-end SLA.
