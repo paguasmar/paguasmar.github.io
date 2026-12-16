@@ -1,6 +1,6 @@
 ---
 name: write-case-study
-description: Create, update, and verify anonymized technical case studies for Pedro Marques's personal engineering portfolio (paguasmar.github.io), including primary-source fact-checking, Jekyll formatting, 2x retina architecture/data diagrams, and index card updates. Use when writing, rewriting, or adding a case study, engineering story, or portfolio article in paguasmar.github.io.
+description: Create, update, and verify anonymized technical case studies for Pedro Aguas Marques's personal engineering portfolio (paguasmar.github.io), including primary-source fact-checking, Jekyll formatting, 2x retina architecture/data diagrams, and index card updates. Use when writing, rewriting, or adding a case study, engineering story, or portfolio article in paguasmar.github.io.
 ---
 
 # Write Portfolio Case Study

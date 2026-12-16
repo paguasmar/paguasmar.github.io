@@ -2,7 +2,7 @@
 layout: page
 title: "AWS Cost Optimization: How I Saved $714/Month in AWS Costs in Just 8 Hours"
 subtitle: A Data Engineer's Guide to Turning 8 Hours into $8,568 Annual AWS Savings
-share-title: "Pedro Marques | AWS Cost Optimization: How I Saved $714/Month in AWS Costs in Just 8 Hours"
+share-title: "Pedro Aguas Marques | AWS Cost Optimization: How I Saved $714/Month in AWS Costs in Just 8 Hours"
 description: "Learn how a Data Engineer reduced AWS costs by $8,568 Annual through Secret Manager optimization and resource management. Real-world case study with actionable steps for CTOs and Engineering Leaders."
 
 ---
@@ -12,7 +12,7 @@ Tags:
 #AWSOptimization #CloudCosts #DataEngineering #DevOps #CloudArchitecture
 -->
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 ## TL;DR
 

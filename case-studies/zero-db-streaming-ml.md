@@ -2,7 +2,7 @@
 layout: page
 title: "From Shared-DB Outages to <270ms ML Streaming"
 subtitle: Rebuilding a Disabled ML Service with Isolated Streaming
-share-title: "Pedro Marques | From Shared-DB Outages to <270ms ML Streaming"
+share-title: "Pedro Aguas Marques | From Shared-DB Outages to <270ms ML Streaming"
 ---
 
 <!--
@@ -10,7 +10,7 @@ Tags:
 #MLOps #StreamingArchitecture #PySpark #RocksDB #FeatureStore #Observability #DataEngineering
 -->
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 ## TL;DR
 

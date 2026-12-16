@@ -1,9 +1,9 @@
 # Basic Site Settings
 remote_theme: daattali/beautiful-jekyll
-title: "Pedro Marques"
-description: "Engineering notes and architecture case studies on streaming ML, MLOps, and large-scale data systems by Pedro Marques."
+title: "Pedro Aguas Marques"
+description: "Engineering notes and architecture case studies on streaming ML, MLOps, and large-scale data systems by Pedro Aguas Marques."
 url: "https://datanautical.com"
-author: "Pedro Marques"
+author: "Pedro Aguas Marques"
 avatar: "/imgs/me.jpg"
 
 # Navbar Links
@@ -34,7 +34,7 @@ site-css:
 
 # SEO Related
 google_site_verification: Bn0CnJFS5PimjF6atbrryLrEqz6QvN8uzAtw2I1RSWI
-keywords: "Pedro Marques,MLOps,Streaming ML,Data Engineering,PySpark,Machine Learning Systems,Distributed Systems,Architecture Case Studies"
+keywords: "Pedro Aguas Marques,MLOps,Streaming ML,Data Engineering,PySpark,Machine Learning Systems,Distributed Systems,Architecture Case Studies"
 
 plugins:
   - jekyll-relative-links

@@ -2,7 +2,7 @@
 layout: page
 title: "How I Scaled MLOps Infrastructure for 3 Models in One Week with CI/CD"
 subtitle: Safeguarding $1.9M Monthly Churn Insights Through Automated Validation and Gates
-share-title: "Pedro Marques | How I Scaled MLOps Infrastructure for 3 Models in One Week with CI/CD"
+share-title: "Pedro Aguas Marques | How I Scaled MLOps Infrastructure for 3 Models in One Week with CI/CD"
 
 ---
 
@@ -11,7 +11,7 @@ Tags:
 #AWSOptimization #CloudCosts #DataEngineering #DevOps #CloudArchitecture
 -->
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 ## TL;DR
 

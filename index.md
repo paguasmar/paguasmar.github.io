@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Case Studies
-share-title: "Pedro Marques | Case Studies"
+share-title: "Pedro Aguas Marques | Case Studies"
 ---
 
 <div class="text-center mb-5">

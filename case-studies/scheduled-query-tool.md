@@ -2,10 +2,10 @@
 layout: page
 title: How I Saved 103 Hours of Analyst Time per Month with a Simple Automation Solution
 subtitle: Transforming Manual Query Runs into an Efficient Scheduled System
-share-title: "Pedro Marques | How I Saved 103 Hours of Analyst Time per Month"
+share-title: "Pedro Aguas Marques | How I Saved 103 Hours of Analyst Time per Month"
 ---
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 When I found out that Tripadvisor analysts were spending over 100 hours monthly on repetitive query tasks, I knew we had to find a better way. Here's how a month's project transformed my client team's efficiency and delivered an impressive 1095% ROI.
 

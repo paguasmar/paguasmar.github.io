@@ -39,7 +39,7 @@ Save as `case-studies/<slug>.md`:
 layout: page
 title: "How I [Outcome]: From [Concrete Pain] to [Verified Result]"
 subtitle: [Mechanism + key architectural differentiators]
-share-title: "Pedro Marques | [Short Punchy Title]"
+share-title: "Pedro Aguas Marques | [Short Punchy Title]"
 ---
 
 <!--
@@ -47,7 +47,7 @@ Tags:
 #MLOps #DataEngineering #RelevantTag1 #RelevantTag2
 -->
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 ## TL;DR
 

@@ -2,7 +2,7 @@
 layout: page
 title: "How I Cut Model Training Time by 93% with Snowflake-Powered MLOps"
 subtitle: "How MLOps Saved $1.8M in ARR for a SaaS Giant"
-share-title: "Pedro Marques | How I Cut Model Training Time by 93% with Snowflake-Powered MLOps"
+share-title: "Pedro Aguas Marques | How I Cut Model Training Time by 93% with Snowflake-Powered MLOps"
 
 ---
 
@@ -11,7 +11,7 @@ Tags:
 #MLOps #Snowflake #DataEngineering #MachineLearning #AI #CaseStudy #DataScience #Automation #TechLeadership #SaaS #ChurnPrediction
 -->
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 ## TL;DR
 **Problem**: 5-hour model training time and 46% precision.

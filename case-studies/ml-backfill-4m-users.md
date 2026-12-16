@@ -2,7 +2,7 @@
 layout: page
 title: "How I Backfilled ML Predictions for 4.4M Users Without Breaking Postgres (or Firing 115K Accidental LLM Calls)"
 subtitle: Solving the Streaming Cold-Start Paradox with Right-Sized Iceberg Batch, Cross-Pillar Guardrails, and Production Canaries
-share-title: "Pedro Marques | Backfilling ML Predictions for 4.4M Users Safely"
+share-title: "Pedro Aguas Marques | Backfilling ML Predictions for 4.4M Users Safely"
 ---
 
 <!--
@@ -10,7 +10,7 @@ Tags:
 #MLOps #PySpark #ApacheIceberg #Kafka #Backfill #DistributedSystems #Kubernetes #ProductionSafety
 -->
 
-[Pedro Marques](https://www.linkedin.com/in/paguasmar/)
+[Pedro Aguas Marques](https://www.linkedin.com/in/paguasmar/)
 
 ## TL;DR
 
